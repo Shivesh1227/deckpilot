@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: deckpilot
+  config:
+    # Local secrets: put GEMINI_API_KEY=... / GROQ_API_KEY=... in backend/.env (git-ignored).
+    # In production set them as real environment variables instead.
+    import: optional:file:.env[.properties]
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 16MB
+  datasource:
+    # Local default: H2 file database in backend/data (git-ignored), nothing to install.
+    # Production: DECKPILOT_DB_URL=jdbc:postgresql://host:5432/dbname plus user and password.
+    url: ${DECKPILOT_DB_URL:jdbc:h2:file:./data/deckpilot;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE}
+    username: ${DECKPILOT_DB_USER:sa}
+    password: ${DECKPILOT_DB_PASSWORD:}
+server:
+  port: ${PORT:8080}
+
+deckpilot:
+  auth:
+    required: true
+    # Comma separated. These accounts see the Admin panel and have no AI limits.
+    admin-emails: ${ADMIN_EMAILS:}
+    session-days: 30
+    # Password of the first admin email. The admin account is created (or its password reset) at every start.
+    admin-password: ${ADMIN_PASSWORD:}
+  ai:
+    timeout-seconds: 60
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-flash-lite-latest}
+      # Requests per day of your plan; check AI Studio > Rate limits. Only used for the "left today" display.
+      daily-limit: ${GEMINI_DAILY_LIMIT:500}
+    groq:
+      api-key: ${GROQ_API_KEY:}
+      model: ${GROQ_MODEL:openai/gpt-oss-120b}
+      daily-limit: ${GROQ_DAILY_LIMIT:1000}
+    limit:
+      per-minute: ${AI_LIMIT_PER_MINUTE:6}
+      per-day: ${AI_LIMIT_PER_DAY:100}

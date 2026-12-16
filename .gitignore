@@ -1,0 +1,11 @@
+target/
+*.class
+*.pptx
+.idea/
+*.iml
+.env
+# local H2 database (users, saved work)
+data/
+node_modules/
+.next/
+.vscode/

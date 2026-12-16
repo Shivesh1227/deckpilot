@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deck",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "version", "meta", "slides"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "version": { "type": "integer", "minimum": 0 },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "language", "tone", "themeId"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "language": { "enum": ["en", "hi"] },
+        "tone": { "enum": ["formal", "casual", "technical", "investor_pitch", "explainer"] },
+        "themeId": { "type": "string", "minLength": 1 },
+        "audience": { "type": "string", "maxLength": 100 },
+        "font": { "$ref": "#/$defs/Font" }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": { "$ref": "#/$defs/Slide" }
+    }
+  },
+  "$defs": {
+    "Font": {
+      "enum": ["Calibri", "Arial", "Georgia", "Times New Roman", "Verdana", "Trebuchet MS", "Tahoma", "Garamond",
+               "Courier New", "Nirmala UI", "Mangal"]
+    },
+    "Color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "Align": { "enum": ["left", "center", "right"] },
+    "Style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "titleFont": { "$ref": "#/$defs/Font" },
+        "titleSize": { "type": "number", "minimum": 12, "maximum": 96 },
+        "titleColor": { "$ref": "#/$defs/Color" },
+        "titleAlign": { "$ref": "#/$defs/Align" },
+        "bodyFont": { "$ref": "#/$defs/Font" },
+        "bodySize": { "type": "number", "minimum": 10, "maximum": 60 },
+        "bodyColor": { "$ref": "#/$defs/Color" },
+        "bodyAlign": { "$ref": "#/$defs/Align" },
+        "lineSpacing": { "type": "number", "minimum": 0.8, "maximum": 3 },
+        "background": { "$ref": "#/$defs/Color" }
+      }
+    },
+    "Slide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "layout", "title", "bullets"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^s_[a-z0-9]{8}$" },
+        "layout": { "enum": ["title", "bullets", "two_column", "image_left", "quote", "closing"] },
+        "title": {
+          "description": "May contain inline markup (**bold** *italic* __underline__ ~~strike~~); visible text max 70, checked by DeckValidator",
+          "type": "string", "minLength": 1, "maxLength": 120
+        },
+        "bullets": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "description": "May contain inline markup; visible text max 140, checked by DeckValidator",
+            "type": "string", "minLength": 1, "maxLength": 220
+          }
+        },
+        "notes": { "type": "string", "maxLength": 600 },
+        "image": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["keyword"],
+          "properties": {
+            "keyword": { "type": "string", "maxLength": 40 },
+            "url": { "type": "string" },
+            "credit": { "type": "string" }
+          }
+        },
+        "sourceChunks": { "type": "array", "items": { "type": "string" } },
+        "source": { "type": "integer", "minimum": 1 },
+        "style": { "$ref": "#/$defs/Style" }
+      }
+    }
+  }
+}

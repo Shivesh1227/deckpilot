@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "d_sample001",
+  "version": 0,
+  "meta": {
+    "title": "Apache Kafka in 6 Slides",
+    "language": "en",
+    "tone": "explainer",
+    "themeId": "midnight",
+    "audience": "Backend developers"
+  },
+  "slides": [
+    {
+      "id": "s_aaaa0001",
+      "layout": "title",
+      "title": "Apache Kafka in 6 Slides",
+      "bullets": ["Event streaming, explained for backend developers"],
+      "notes": "Welcome everyone. Goal: understand Kafka's core model in 10 minutes."
+    },
+    {
+      "id": "s_aaaa0002",
+      "layout": "bullets",
+      "title": "What is Kafka?",
+      "bullets": [
+        "Distributed, append-only commit log",
+        "Producers write events; consumers read at their own pace",
+        "Events are retained, not deleted on read",
+        "Built for high throughput and horizontal scale"
+      ],
+      "notes": "Stress the difference from a classic queue: reads do not remove messages."
+    },
+    {
+      "id": "s_aaaa0003",
+      "layout": "two_column",
+      "title": "Core Concepts",
+      "bullets": [
+        "Topic: named stream of events",
+        "Partition: unit of parallelism and ordering",
+        "Offset: position of an event in a partition",
+        "Broker: server storing partitions",
+        "Consumer group: shares partitions across consumers"
+      ]
+    },
+    {
+      "id": "s_aaaa0004",
+      "layout": "image_left",
+      "title": "Producer to Consumer Flow",
+      "bullets": [
+        "Producer picks a partition (key hash or round-robin)",
+        "Broker appends to the partition log",
+        "Replicas copy the data for fault tolerance",
+        "Consumer polls and commits its offset"
+      ],
+      "image": { "keyword": "data pipeline diagram" }
+    },
+    {
+      "id": "s_aaaa0005",
+      "layout": "quote",
+      "title": "Design principle",
+      "bullets": ["Treat your data as a stream of immutable facts, not a table you keep overwriting."]
+    },
+    {
+      "id": "s_aaaa0006",
+      "layout": "closing",
+      "title": "Thank You",
+      "bullets": ["Questions?"]
+    }
+  ]
+}

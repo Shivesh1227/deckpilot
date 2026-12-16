@@ -1,0 +1,8 @@
+# Test-only overrides (the "default" profile is active when no profile is set; this file exists only on the test
+# classpath). In-memory database, and auth off so the existing controller tests can call the API directly.
+spring:
+  datasource:
+    url: jdbc:h2:mem:deckpilot-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+deckpilot:
+  auth:
+    required: false
